@@ -1,0 +1,104 @@
+:root{
+  --or:#f85a06; --or-d:#d94a00; --sun:#f7c43c;
+  --card:#eef0f4; --ink:#14110f; --mute:#5b5f68;
+  --btn:#0d0d0d; --edge:#6c6f78;
+  --ease:cubic-bezier(.2,.85,.25,1); --spring:cubic-bezier(.3,1.5,.4,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:var(--or);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden}
+html[lang=ar] body{font-family:"Cairo","Plus Jakarta Sans",system-ui,sans-serif}
+
+/* ---------- Fond : trois taches de lumière qui dérivent ---------- */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;background:linear-gradient(160deg,#ff7a2e,#f85a06 55%,#e24c00)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform;
+  translate:calc(var(--mx,0)*var(--k,20px)) calc(var(--my,0)*var(--k,20px));transition:translate .8s var(--ease)}
+.b1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:rgba(255,255,255,.55);--k:-26px;animation:drift1 22s ease-in-out infinite alternate}
+.b2{width:38vmax;height:38vmax;right:-10vmax;top:4vmax;background:rgba(247,196,60,.65);--k:34px;animation:drift2 26s ease-in-out infinite alternate}
+.b3{width:44vmax;height:44vmax;left:22vw;bottom:-26vmax;background:rgba(255,236,214,.55);--k:-16px;animation:drift3 30s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vmax,14vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-14vmax,18vmax) scale(.9)}}
+@keyframes drift3{to{transform:translate(-20vmax,-12vmax) scale(1.18)}}
+
+/* ---------- Carte ---------- */
+.stage{position:relative;z-index:1;width:min(360px,100%);perspective:1000px}
+.card{position:relative;background:var(--card);border-radius:20px;padding:30px 20px 18px;text-align:center;
+  box-shadow:0 30px 60px -20px rgba(110,30,0,.45),0 2px 0 rgba(255,255,255,.6) inset;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease);
+  animation:rise .9s var(--ease) both}
+@keyframes rise{from{opacity:0;translate:0 34px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+
+.share{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,transform .2s var(--spring)}
+.share svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.share:hover{background:rgba(0,0,0,.07);transform:rotate(-12deg) scale(1.1)}
+.share:active{transform:scale(.9)}
+
+/* ---------- Logo : les deux pans se rejoignent, le soleil tombe ---------- */
+.logo{width:min(210px,64%);margin:0 auto 4px;padding:26px 18px 16px;background:var(--or);border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;
+  animation:tile .6s var(--ease) .1s both}
+@keyframes tile{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+.mark{width:74%;height:auto;overflow:visible}
+.mk-l,.mk-r{fill:#fff;transform-box:fill-box}
+.mk-sun{fill:var(--sun);transform-box:fill-box;transform-origin:center}
+.mk-l{animation:fromL .9s var(--ease) .35s both}
+.mk-r{animation:fromR .9s var(--ease) .45s both}
+.mk-sun{animation:drop 1s var(--spring) .85s both,bob 4.5s ease-in-out 2s infinite}
+@keyframes fromL{from{opacity:0;translate:-90px 40px}to{opacity:1;translate:0 0}}
+@keyframes fromR{from{opacity:0;translate:90px 40px}to{opacity:1;translate:0 0}}
+@keyframes drop{from{opacity:0;translate:0 -140px;scale:.6}to{opacity:1;translate:0 0;scale:1}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -9px;scale:1.04}}
+.wordmark{display:flex;gap:.02em;margin-top:10px;font-weight:800;font-size:2.15rem;letter-spacing:-.045em;line-height:1;direction:ltr}
+.wordmark span{display:inline-block;animation:letter .55s var(--spring) calc(1.15s + var(--i)*70ms) both}
+@keyframes letter{from{opacity:0;translate:0 .55em;rotate:6deg}to{opacity:1;translate:0 0;rotate:0deg}}
+.role{margin-top:8px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.18);font-weight:800;font-size:.8rem;letter-spacing:.02em;animation:fade .6s ease 1.7s both}
+
+/* ---------- Titre ---------- */
+.title{margin:16px 0 16px;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.28rem;line-height:1.2;letter-spacing:-.01em;animation:up .7s var(--ease) 1.5s both}
+html[lang=ar] .title{font-family:"Cairo",sans-serif;letter-spacing:0;font-size:1.3rem}
+@keyframes up{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- Boutons des stores ---------- */
+.stores{display:grid;gap:10px}
+.store{position:relative;display:grid;grid-template-columns:1fr 1fr;height:132px;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;background:var(--btn);
+  box-shadow:0 5px 0 var(--edge),0 14px 22px -10px rgba(0,0,0,.45);
+  transition:translate .2s var(--ease),box-shadow .2s var(--ease);
+  animation:slideA .8s var(--spring) both;direction:ltr}
+.s-android{animation-delay:1.75s;--from:-70px}
+.s-ios{animation-delay:1.9s;--from:70px}
+@keyframes slideA{from{opacity:0;translate:var(--from) 0}to{opacity:1;translate:0 0}}
+.s-ico{display:grid;place-items:center;background:#000}
+.s-ios .s-ico{background:#1a6dff}
+.s-ico svg{width:96px;height:96px;transition:transform .35s var(--spring)}
+.s-ios .s-ico svg{width:100%;height:100%}
+.s-txt{display:grid;place-items:center;padding:8px;background:#0d0d0d;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:.92rem;line-height:1.2}
+html[lang=ar] .s-txt{font-family:"Cairo",sans-serif;font-size:1rem}
+.store:hover{translate:0 -3px;box-shadow:0 8px 0 var(--edge),0 20px 26px -10px rgba(0,0,0,.5)}
+.store:hover .s-ico svg{transform:scale(1.1) rotate(-5deg)}
+.store:active{translate:0 4px;box-shadow:0 1px 0 var(--edge),0 6px 10px -6px rgba(0,0,0,.5);transition-duration:.06s}
+.store:focus-visible,.share:focus-visible,.foot a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* Le store de l'appareil détecté : léger reflet qui passe + halo */
+.store.rec::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);translate:-120% 0;animation:shine 5.5s ease-in-out 3s infinite}
+.store.rec{animation:slideA .8s var(--spring) both,halo 2.8s ease-out 3s infinite}
+.s-android.rec{animation-delay:1.75s,3s}.s-ios.rec{animation-delay:1.9s,3s}
+@keyframes shine{0%,55%{translate:-120% 0}100%{translate:120% 0}}
+@keyframes halo{0%{box-shadow:0 5px 0 var(--edge),0 0 0 0 rgba(248,90,6,.55)}70%,100%{box-shadow:0 5px 0 var(--edge),0 0 0 16px rgba(248,90,6,0)}}
+
+/* ---------- Pied ---------- */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;font-size:.78rem;font-weight:800;animation:fade .6s ease 2.2s both}
+.foot a{color:var(--mute);text-decoration:none;padding:4px 2px;transition:color .2s}
+.foot a:hover{color:var(--or-d)}
+.langs{display:flex;gap:2px}
+.langs a{padding:4px 8px;border-radius:99px}
+.langs a[aria-current]{background:var(--ink);color:#fff}
+
+.toast{position:fixed;left:50%;bottom:28px;z-index:5;translate:-50% 20px;opacity:0;pointer-events:none;background:#14110f;color:#fff;font-weight:800;font-size:.85rem;padding:10px 18px;border-radius:99px;transition:opacity .25s,translate .25s var(--ease)}
+.toast.on{opacity:1;translate:-50% 0}
+
+@media(max-width:380px){.store{height:112px}.s-ico svg{width:78px;height:78px}.wordmark{font-size:1.85rem}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .card{transform:none}
+}
